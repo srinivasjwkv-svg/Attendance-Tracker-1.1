@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrueBits Attendance Pro – Enterprise</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --bg: #020617;
+            --card: #020617;
+            --accent: #22c55e;
+            --accent-soft: #064e3b;
+            --danger: #ef4444;
+            --danger-soft: #7f1d1d;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --border: #1f2937;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1e293b, #020617);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(145deg, #020617f0, #000000f0);
+            border-radius: 20px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.7),
+                        0 0 0 1px rgba(148, 163, 184, 0.08);
+            overflow: hidden;
+            position: relative;
+        }
+
+        header {
+            padding: 16px 18px 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 10%, #4ade80, #16a34a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #022c22;
+            font-size: 18px;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.55);
+        }
+
+        .header-text h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .header-text p {
+            margin: 2px 0 0;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        main {
+            padding: 10px 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card {
+            background: radial-gradient(circle at top left, #020617, #020617);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.5);
+            color: var(--muted);
+        }
+
+        .badge-success {
+            border-color: rgba(34,197,94,0.5);
+            color: #bbf7d0;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .status-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            border: 2px solid var(--danger);
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+        }
+
+        .status-indicator.online {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+        }
+
+        .status-text-main {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-sub {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .pill {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .pill strong { color: var(--text); }
+
+        .pill.ok {
+            background: var(--accent-soft);
+            border-color: rgba(34,197,94,0.5);
+            color: #bbf7d0;
+        }
+
+        .pill.bad {
+            background: var(--danger-soft);
+            border-color: rgba(248,113,113,0.5);
+            color: #fecaca;
+        }
+
+        .coords {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .coord-item {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 10px;
+            padding: 4px 6px;
+            border: 1px dashed rgba(51,65,85,0.9);
+        }
+
+        .coord-label {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .coord-value {
+            font-size: 11px;
+            margin-top: 2px;
+            word-break: break-all;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #022c22;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fee2e2;
+        }
+
+        .btn-small {
+            font-size: 11px;
+            padding: 5px 8px;
+            flex: 0 0 auto;
+        }
+
+        .hint {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .timeline {
+            max-height: 220px;
+            overflow-y: auto;
+            margin-top: 6px;
+        }
+
+        .timeline-empty {
+            font-size: 11px;
+            color: var(--muted);
+            padding: 4px 0;
+        }
+
+        .timeline-item {
+            padding: 6px 7px;
+            border-radius: 10px;
+            border: 1px solid rgba(30,64,175,0.5);
+            background: radial-gradient(circle at top left, #1e293b, #020617);
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+
+        .timeline-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+
+        .timeline-status {
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .timeline-status.present { color: #bbf7d0; }
+        .timeline-status.away { color: #fecaca; }
+
+        .timeline-time {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .timeline-meta {
+            color: var(--muted);
+        }
+
+        .timeline-selfie {
+            margin-top: 2px;
+            font-size: 10px;
+            color: #a5b4fc;
+        }
+
+        .footer {
+            padding: 6px 12px 9px;
+            border-top: 1px solid var(--border);
+            font-size: 10px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer span strong { color: var(--text); }
+
+        .tag {
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.4);
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            background: rgba(15,23,42,0.97);
+            border-radius: 999px;
+            padding: 6px 12px;
+            border: 1px solid rgba(148,163,184,0.5);
+            font-size: 11px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            z-index: 9999;
+        }
+
+        /* Overlays */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15,23,42,0.94);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .overlay-card {
+            width: 90%;
+            max-width: 360px;
+            background: #020617;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 14px 14px 12px;
+        }
+
+        .overlay-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .overlay-text {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .field {
+            margin-bottom: 8px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 3px;
+            color: var(--muted);
+        }
+
+        .field input {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #020617;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .overlay-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .admin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        #selfieVideo {
+            width: 100%;
+            max-height: 220px;
+            border-radius: 10px;
+            background: black;
+        }
+
+        #selfiePreview {
+            width: 100%;
+            max-height: 220px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        #selfieCanvas {
+            display: none;
+        }
+
+        .admin-button-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <!-- Activation Overlay -->
+    <div id="activationOverlay" class="overlay">
+        <div class="overlay-card">
+            <div class="overlay-title">TrueBits Activation</div>
+            <div class="overlay-text">
+                Enter your 1-year activation key to unlock
+                <strong>TrueBits Attendance Pro – Enterprise</strong>.
+            </div>
+            <div class="field">
+                <label for="activationInput">Activation Code</label>
+                <input id="activationInput" type="password" placeholder="Enter activation key">
+            </div>
+            <div id="activationError" class="overlay-text" style="color:#fecaca;display:none;">
+                Invalid activation code. Please contact TrueBits Admin.
+            </div>
+            <div class="overlay-actions">
+                <button id="activationSubmit" class="btn-primary" style="flex:1;">Activate</button>
+            </div>
+            <div class="hint" style="margin-top:6px;">
+                For support: TrueBits Admin – Srinivas K V · +91 9036301914
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Overlay -->
+    <div id="adminOverlay" class="overlay">
+        <div class="overlay-card">
+            <div class="overlay-title">Admin Panel – TrueBits</div>
+            <div class="overlay-text">
+                Configure official location, radius, WhatsApp number & display name.
+            </div>
+
+            <div id="adminLoginSection">
+                <div class="field">
+                    <label for="adminPassword">Admin Password</label>
+                    <input id="adminPassword" type="password" placeholder="Enter admin password">
+                </div>
+                <div class="overlay-actions">
+                    <button id="adminLoginBtn" class="btn-primary">Unlock</button>
+                    <button id="adminCloseBtn" class="btn-secondary">Close</button>
+                </div>
+            </div>
+
+            <div id="adminConfigSection" style="display:none;">
+                <div class="field">
+                    <label>Official Location (saved)</label>
+                    <div id="adminPlaceLabel" style="font-size:11px;color:var(--muted);">
+                        Not set
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="radiusInput">Radius (meters)</label>
+                    <input id="radiusInput" type="number" min="20" max="1000">
+                </div>
+
+                <div class="field">
+                    <label for="whatsappInput">WhatsApp Number (with country code, e.g. 9190xxxxxx)</label>
+                    <input id="whatsappInput" type="text" placeholder="e.g. 919036301914">
+                </div>
+
+                <div class="field">
+                    <label for="userNameInput">User Display Name (for WhatsApp)</label>
+                    <input id="userNameInput" type="text" placeholder="e.g. Manjunath – Student">
+                </div>
+
+                <div class="admin-button-row">
+                    <button id="adminUseCurrent" class="btn-secondary btn-small" style="flex:1;">
+                        📍 Use Current GPS as Official
+                    </button>
+                    <button id="adminSaveConfig" class="btn-primary btn-small" style="flex:1;">
+                        💾 Save Settings
+                    </button>
+                </div>
+
+                <div class="admin-button-row">
+                    <button id="adminExportCSV" class="btn-secondary btn-small" style="flex:1;">
+                        📤 Export Attendance (CSV)
+                    </button>
+                    <button id="adminClearAll" class="btn-danger btn-small" style="flex:1;">
+                        🧹 Clear All Data
+                    </button>
+                </div>
+
+                <div class="overlay-actions" style="margin-top:10px;">
+                    <button id="adminDoneBtn" class="btn-secondary" style="flex:1;">Close Panel</button>
+                </div>
+
+                <div class="admin-row">
+                    <span>Admin password: <strong>Neson@123</strong></span>
+                    <span>Clear data PIN: <strong>226911</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selfie Overlay -->
+    <div id="selfieOverlay" class="overlay">
+        <div class="overlay-card">
+            <div class="overlay-title">Capture Selfie for Attendance</div>
+            <div class="overlay-text">
+                Align your face and tap <strong>Capture</strong>. This image will be stored with this attendance entry.
+            </div>
+
+            <video id="selfieVideo" autoplay playsinline></video>
+            <img id="selfiePreview" alt="Selfie preview">
+
+            <canvas id="selfieCanvas"></canvas>
+
+            <div class="overlay-actions" style="margin-top:8px;">
+                <button id="selfieCaptureBtn" class="btn-primary">📸 Capture</button>
+                <button id="selfieCancelBtn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN UI -->
+    <header>
+        <div class="logo-circle">TA</div>
+        <div class="header-text">
+            <h1>TrueBits Attendance Pro</h1>
+            <p>Geo-fenced, selfie-ready attendance for Android.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- LIVE STATUS CARD -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title">Live Location Status</div>
+                <span id="gpsBadge" class="badge">GPS: Waiting…</span>
+            </div>
+
+            <div class="status-row">
+                <div class="status-main">
+                    <div id="statusIndicator" class="status-indicator"></div>
+                    <div>
+                        <div id="statusMain" class="status-text-main">Initializing…</div>
+                        <div id="statusSub" class="status-sub">
+                            Allow location access on your phone.
+                        </div>
+                    </div>
+                </div>
+                <div id="distancePill" class="pill">Distance: <strong>–</strong></div>
+            </div>
+
+            <div class="coords">
+                <div class="coord-item">
+                    <div class="coord-label">Your current location</div>
+                    <div class="coord-value" id="currentCoords">–</div>
+                </div>
+                <div class="coord-item">
+                    <div class="coord-label">Official Target Location</div>
+                    <div class="coord-value" id="placeCoords">Not set (Admin only)</div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button id="btnMarkWithSelfie" class="btn-primary">
+                    ✅ Mark Attendance (Selfie)
+                </button>
+                <button id="btnQuickMark" class="btn-secondary">
+                    ⚡ Quick Mark (No Selfie)
+                </button>
+            </div>
+
+            <div class="hint">
+                Auto prompt will appear when you enter the allowed radius.
+            </div>
+        </section>
+
+        <!-- ATTENDANCE LOG CARD -->
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title">Today’s Attendance</div>
+                <div>
+                    <button id="btnClear" class="btn-secondary btn-small">🧹 Clear (PIN)</button>
+                </div>
+            </div>
+
+            <div id="timeline" class="timeline"></div>
+        </section>
+    </main>
+
+    <div class="footer">
+        <span>Radius: <strong id="radiusLabel">150 m</strong></span>
+        <button id="adminPanelBtn" class="btn-secondary btn-small">⚙ Admin</button>
+    </div>
+</div>
+
+<div id="toast" class="toast">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastMsg">Toast message</span>
+</div>
+
+<script>
+    // ================= CONFIG =================
+    const DEFAULT_RADIUS = 150;
+    const RADIUS_MIN = 20;
+    const RADIUS_MAX = 1000;
+    const AUTO_PROMPT_INTERVAL_MS = 10 * 60 * 1000; // 10 min
+    const ACTIVATION_DAYS = 365;
+    const ACTIVATION_CODE = "7922691122691179";
+    const ADMIN_PASSWORD = "Neson@123";
+    const CLEAR_PIN = "226911";
+
+    const STORAGE_KEYS = {
+        PLACE: "tb_attendance_place",
+        ATTENDANCE: "tb_attendance_records",
+        CONFIG: "tb_attendance_config",
+        ACTIVATION: "tb_attendance_activation",
+        LAST_AUTO_PROMPT: "tb_attendance_last_auto_prompt"
+    };
+
+    // ============ DOM REFERENCES ============
+    const gpsBadge = document.getElementById("gpsBadge");
+    const statusIndicator = document.getElementById("statusIndicator");
+    const statusMain = document.getElementById("statusMain");
+    const statusSub = document.getElementById("statusSub");
+    const distancePill = document.getElementById("distancePill");
+    const currentCoords = document.getElementById("currentCoords");
+    const placeCoords = document.getElementById("placeCoords");
+    const btnMarkWithSelfie = document.getElementById("btnMarkWithSelfie");
+    const btnQuickMark = document.getElementById("btnQuickMark");
+    const btnClear = document.getElementById("btnClear");
+    const timeline = document.getElementById("timeline");
+    const radiusLabel = document.getElementById("radiusLabel");
+    const toast = document.getElementById("toast");
+    const toastIcon = document.getElementById("toastIcon");
+    const toastMsg = document.getElementById("toastMsg");
+    const adminPanelBtn = document.getElementById("adminPanelBtn");
+
+    // Activation
+    const activationOverlay = document.getElementById("activationOverlay");
+    const activationInput = document.getElementById("activationInput");
+    const activationSubmit = document.getElementById("activationSubmit");
+    const activationError = document.getElementById("activationError");
+
+    // Admin
+    const adminOverlay = document.getElementById("adminOverlay");
+    const adminLoginSection = document.getElementById("adminLoginSection");
+    const adminConfigSection = document.getElementById("adminConfigSection");
+    const adminPasswordInput = document.getElementById("adminPassword");
+    const adminLoginBtn = document.getElementById("adminLoginBtn");
+    const adminCloseBtn = document.getElementById("adminCloseBtn");
+    const adminDoneBtn = document.getElementById("adminDoneBtn");
+    const adminPlaceLabel = document.getElementById("adminPlaceLabel");
+    const radiusInput = document.getElementById("radiusInput");
+    const whatsappInput = document.getElementById("whatsappInput");
+    const userNameInput = document.getElementById("userNameInput");
+    const adminUseCurrentBtn = document.getElementById("adminUseCurrent");
+    const adminSaveConfigBtn = document.getElementById("adminSaveConfig");
+    const adminExportCSVBtn = document.getElementById("adminExportCSV");
+    const adminClearAllBtn = document.getElementById("adminClearAll");
+
+    // Selfie
+    const selfieOverlay = document.getElementById("selfieOverlay");
+    const selfieVideo = document.getElementById("selfieVideo");
+    const selfiePreview = document.getElementById("selfiePreview");
+    const selfieCanvas = document.getElementById("selfieCanvas");
+    const selfieCaptureBtn = document.getElementById("selfieCaptureBtn");
+    const selfieCancelBtn = document.getElementById("selfieCancelBtn");
+
+    let selfieStream = null;
+    let pendingAttendanceOptions = null;
+
+    // ============ STATE ============
+    let savedPlace = null;        // { lat, lng }
+    let currentPosition = null;   // { lat, lng, accuracy }
+    let watchId = null;
+    let config = {
+        radiusMeters: DEFAULT_RADIUS,
+        whatsappNumber: "",
+        userDisplayName: "My Attendance ID"
+    };
+
+    radiusLabel.textContent = DEFAULT_RADIUS + " m";
+
+    // ============ UTILITIES ============
+    function showToast(message, type = "info") {
+        toastMsg.textContent = message;
+        if (type === "success") {
+            toastIcon.textContent = "✅";
+        } else if (type === "error") {
+            toastIcon.textContent = "⚠️";
+        } else {
+            toastIcon.textContent = "ℹ️";
+        }
+        toast.style.display = "flex";
+        setTimeout(() => {
+            toast.style.display = "none";
+        }, 2200);
+    }
+
+    function haversineDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = deg => deg * Math.PI / 180;
+
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+            Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+    }
+
+    function formatCoords(lat, lng) {
+        return lat.toFixed(6) + ", " + lng.toFixed(6);
+    }
+
+    function loadJSON(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return fallback;
+            return JSON.parse(raw);
+        } catch (e) {
+            console.error("Failed to load key", key, e);
+            return fallback;
+        }
+    }
+
+    function saveJSON(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+            console.error("Failed to save key", key, e);
+        }
+    }
+
+    function loadPlace() {
+        const obj = loadJSON(STORAGE_KEYS.PLACE, null);
+        if (obj && typeof obj.lat === "number" && typeof obj.lng === "number") {
+            return obj;
+        }
+        return null;
+    }
+
+    function savePlace(place) {
+        saveJSON(STORAGE_KEYS.PLACE, place);
+    }
+
+    function loadAttendance() {
+        const arr = loadJSON(STORAGE_KEYS.ATTENDANCE, []);
+        return Array.isArray(arr) ? arr : [];
+    }
+
+    function saveAttendance(records) {
+        saveJSON(STORAGE_KEYS.ATTENDANCE, records);
+    }
+
+    function filterToday(records) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        return records.filter(r => r.dateISO === todayStr);
+    }
+
+    function loadConfig() {
+        const cfg = loadJSON(STORAGE_KEYS.CONFIG, null);
+        if (!cfg) {
+            return {
+                radiusMeters: DEFAULT_RADIUS,
+                whatsappNumber: "",
+                userDisplayName: "My Attendance ID"
+            };
+        }
+        if (typeof cfg.radiusMeters !== "number") cfg.radiusMeters = DEFAULT_RADIUS;
+        if (typeof cfg.whatsappNumber !== "string") cfg.whatsappNumber = "";
+        if (typeof cfg.userDisplayName !== "string" || !cfg.userDisplayName.trim()) {
+            cfg.userDisplayName = "My Attendance ID";
+        }
+        return cfg;
+    }
+
+    function saveConfig() {
+        saveJSON(STORAGE_KEYS.CONFIG, config);
+    }
+
+    function renderTimeline() {
+        const allRecords = loadAttendance();
+        const todayRecords = filterToday(allRecords);
+
+        timeline.innerHTML = "";
+        if (!todayRecords.length) {
+            const empty = document.createElement("div");
+            empty.className = "timeline-empty";
+            empty.textContent = "No attendance marked yet today.";
+            timeline.appendChild(empty);
+            return;
+        }
+
+        todayRecords
+            .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+            .forEach(rec => {
+                const item = document.createElement("div");
+                item.className = "timeline-item";
+
+                const header = document.createElement("div");
+                header.className = "timeline-item-header";
+
+                const statusSpan = document.createElement("span");
+                statusSpan.className = "timeline-status " + (rec.status === "Present" ? "present" : "away");
+                statusSpan.textContent = rec.status.toUpperCase() + (rec.auto ? " · AUTO" : "");
+
+                const timeSpan = document.createElement("span");
+                timeSpan.className = "timeline-time";
+                timeSpan.textContent = rec.timeLocal;
+
+                header.appendChild(statusSpan);
+                header.appendChild(timeSpan);
+
+                const meta = document.createElement("div");
+                meta.className = "timeline-meta";
+                meta.textContent =
+                    `Distance: ${rec.distance.toFixed(1)} m • ` +
+                    `Lat: ${rec.lat.toFixed(5)} Lng: ${rec.lng.toFixed(5)}`;
+
+                item.appendChild(header);
+                item.appendChild(meta);
+
+                if (rec.withSelfie) {
+                    const s = document.createElement("div");
+                    s.className = "timeline-selfie";
+                    s.textContent = "Selfie captured with this entry.";
+                    item.appendChild(s);
+                }
+
+                timeline.appendChild(item);
+            });
+    }
+
+    function updateStatusUI() {
+        if (!currentPosition) {
+            statusMain.textContent = "Waiting for GPS…";
+            statusSub.textContent = "Stay outside & keep internet + GPS ON.";
+            gpsBadge.textContent = "GPS: Waiting…";
+            gpsBadge.className = "badge";
+            distancePill.innerHTML = 'Distance: <strong>–</strong>';
+            distancePill.className = "pill";
+            statusIndicator.classList.remove("online");
+            currentCoords.textContent = "–";
+            return;
+        }
+
+        gpsBadge.textContent = "GPS: Active";
+        gpsBadge.className = "badge badge-success";
+        currentCoords.textContent = formatCoords(currentPosition.lat, currentPosition.lng) +
+            ` (±${Math.round(currentPosition.accuracy || 0)} m)`;
+
+        if (!savedPlace) {
+            placeCoords.textContent = "Not set – ask Admin to configure.";
+            statusMain.textContent = "Target location not set";
+            statusSub.textContent = "Admin must configure official location from Admin panel.";
+            distancePill.innerHTML = 'Distance: <strong>–</strong>';
+            distancePill.className = "pill";
+            statusIndicator.classList.remove("online");
+            return;
+        }
+
+        placeCoords.textContent = formatCoords(savedPlace.lat, savedPlace.lng);
+
+        const dist = haversineDistance(
+            currentPosition.lat, currentPosition.lng,
+            savedPlace.lat, savedPlace.lng
+        );
+
+        let distLabel;
+        if (dist > 1000) {
+            distLabel = (dist / 1000).toFixed(2) + " km";
+        } else {
+            distLabel = dist.toFixed(1) + " m";
+        }
+        distancePill.innerHTML = 'Distance: <strong>' + distLabel + '</strong>';
+
+        if (dist <= config.radiusMeters) {
+            statusMain.textContent = "You are inside the attendance zone ✅";
+            statusSub.textContent = "You can mark attendance now.";
+            distancePill.className = "pill ok";
+            statusIndicator.classList.add("online");
+        } else {
+            statusMain.textContent = "Outside attendance zone";
+            statusSub.textContent = "Move closer to official location to mark attendance.";
+            distancePill.className = "pill bad";
+            statusIndicator.classList.remove("online");
+        }
+    }
+
+    // ============ GEOLOCATION & AUTO PROMPT ============
+    function maybeAutoPrompt(dist) {
+        if (!savedPlace || !currentPosition) return;
+        if (dist > config.radiusMeters) return;
+
+        const now = Date.now();
+        const lastPrompt = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_AUTO_PROMPT) || "0", 10);
+        if (now - lastPrompt < AUTO_PROMPT_INTERVAL_MS) return;
+
+        const ok = confirm("You have reached the target location. Mark attendance now?");
+        localStorage.setItem(STORAGE_KEYS.LAST_AUTO_PROMPT, String(now));
+        if (ok) {
+            markAttendance({ withSelfie: false, auto: true });
+        }
+    }
+
+    function startTracking() {
+        if (!("geolocation" in navigator)) {
+            gpsBadge.textContent = "GPS: Not supported";
+            gpsBadge.className = "badge";
+            statusMain.textContent = "Geolocation not supported";
+            statusSub.textContent = "Use a modern browser like Chrome on Android.";
+            showToast("Geolocation not supported on this device.", "error");
+            return;
+        }
+
+        gpsBadge.textContent = "GPS: Requesting…";
+        gpsBadge.className = "badge";
+
+        watchId = navigator.geolocation.watchPosition(
+            (pos) => {
+                currentPosition = {
+                    lat: pos.coords.latitude,
+                    lng: pos.coords.longitude,
+                    accuracy: pos.coords.accuracy || 0
+                };
+                updateStatusUI();
+
+                if (savedPlace) {
+                    const dist = haversineDistance(
+                        currentPosition.lat, currentPosition.lng,
+                        savedPlace.lat, savedPlace.lng
+                    );
+                    maybeAutoPrompt(dist);
+                }
+            },
+            (err) => {
+                console.error("Geolocation error", err);
+                gpsBadge.textContent = "GPS: Denied";
+                gpsBadge.className = "badge";
+                statusMain.textContent = "Location permission denied";
+                statusSub.textContent = "Allow location access in browser settings.";
+                showToast("Please allow location access to use attendance.", "error");
+            },
+            {
+                enableHighAccuracy: true,
+                maximumAge: 10000,
+                timeout: 20000
+            }
+        );
+    }
+
+    // ============ ATTENDANCE MARKING ============
+    function markAttendance(options) {
+        const { withSelfie, selfieDataUrl = null, auto = false } = options || {};
+
+        if (!currentPosition) {
+            showToast("GPS not ready. Wait until status updates.", "info");
+            return;
+        }
+        if (!savedPlace) {
+            showToast("Ask Admin to configure target location.", "info");
+            return;
+        }
+
+        const dist = haversineDistance(
+            currentPosition.lat, currentPosition.lng,
+            savedPlace.lat, savedPlace.lng
+        );
+
+        const now = new Date();
+        const dateISO = now.toISOString().slice(0, 10);
+        const timeLocal = now.toLocaleTimeString();
+
+        let status = dist <= config.radiusMeters ? "Present" : "Away";
+
+        const allRecords = loadAttendance();
+        const rec = {
+            id: "REC_" + now.getTime(),
+            timestamp: now.toISOString(),
+            dateISO,
+            timeLocal,
+            lat: currentPosition.lat,
+            lng: currentPosition.lng,
+            distance: dist,
+            status,
+            withSelfie: !!withSelfie,
+            selfieDataUrl: withSelfie ? selfieDataUrl : null,
+            auto: !!auto
+        };
+        allRecords.push(rec);
+        saveAttendance(allRecords);
+        renderTimeline();
+        updateStatusUI();
+
+        if (status === "Present") {
+            showToast("Attendance marked successfully ✔", "success");
+        } else {
+            showToast("You are outside radius. Marked as AWAY.", "error");
+        }
+
+        // WhatsApp reporting (text-only, with classic format)
+        if (config.whatsappNumber) {
+            const displayName = (config.userDisplayName || "My Attendance ID").trim() || "My Attendance ID";
+            let modeStr = auto ? "Auto" : "Manual";
+            if (withSelfie) modeStr += " + Selfie";
+
+            const accuracy = Math.round(currentPosition.accuracy || 0);
+            const mapsUrl = `https://maps.google.com/?q=${currentPosition.lat},${currentPosition.lng}`;
+
+            const msg =
+                `✅ TrueBits Attendance Marked\n\n` +
+                `Name: ${displayName}\n` +
+                `Status: ${status}\n` +
+                `Date: ${dateISO}\n` +
+                `Time: ${timeLocal}\n` +
+                `Mode: ${modeStr}\n` +
+                `Distance from Target: ${dist.toFixed(1)} meters\n` +
+                `GPS Accuracy: ±${accuracy} m\n\n` +
+                `📍 Location:\n${mapsUrl}\n\n` +
+                (withSelfie
+                    ? `🖼 Selfie: Captured and stored with this entry in TrueBits Attendance Pro.`
+                    : ``);
+
+            const url = `https://wa.me/${encodeURIComponent(config.whatsappNumber)}?text=${encodeURIComponent(msg)}`;
+            window.location.href = url;
+        }
+    }
+
+    // ============ SELFIE HANDLING ============
+    async function openSelfieOverlay() {
+        selfieOverlay.style.display = "flex";
+        selfiePreview.style.display = "none";
+        selfieVideo.style.display = "block";
+        try {
+            selfieStream = await navigator.mediaDevices.getUserMedia({ video: true });
+            selfieVideo.srcObject = selfieStream;
+        } catch (e) {
+            console.error("Camera error", e);
+            showToast("Camera access denied/unavailable.", "error");
+            closeSelfieOverlay();
+        }
+    }
+
+    function closeSelfieOverlay() {
+        selfieOverlay.style.display = "none";
+        if (selfieStream) {
+            selfieStream.getTracks().forEach(t => t.stop());
+            selfieStream = null;
+        }
+        pendingAttendanceOptions = null;
+    }
+
+    function captureSelfieAndMark() {
+        if (!selfieVideo.srcObject) {
+            showToast("Camera not ready.", "error");
+            return;
+        }
+        const video = selfieVideo;
+        const canvas = selfieCanvas;
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+
+        selfiePreview.src = dataUrl;
+        selfiePreview.style.display = "block";
+
+        closeSelfieOverlay();
+
+        if (pendingAttendanceOptions) {
+            markAttendance({
+                ...pendingAttendanceOptions,
+                withSelfie: true,
+                selfieDataUrl: dataUrl
+            });
+        } else {
+            markAttendance({ withSelfie: true, selfieDataUrl: dataUrl });
+        }
+    }
+
+    // ============ CSV EXPORT ============
+    function exportCSV() {
+        const records = loadAttendance();
+        if (!records.length) {
+            showToast("No attendance records to export.", "info");
+            return;
+        }
+
+        const header = [
+            "ID", "Date", "Time", "Status", "Auto",
+            "Latitude", "Longitude", "Distance(m)", "WithSelfie"
+        ];
+        const rows = [header];
+        records.forEach(r => {
+            rows.push([
+                r.id,
+                r.dateISO,
+                r.timeLocal.replace(/,/g, " "),
+                r.status,
+                r.auto ? "Yes" : "No",
+                r.lat.toFixed(6),
+                r.lng.toFixed(6),
+                r.distance.toFixed(2),
+                r.withSelfie ? "Yes" : "No"
+            ]);
+        });
+
+        const csv = rows.map(row =>
+            row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")
+        ).join("\r\n");
+
+        const blob = new Blob([csv], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        const today = new Date().toISOString().slice(0, 10);
+        a.download = `TrueBits_Attendance_${today}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast("CSV exported.", "success");
+    }
+
+    // ============ CLEAR DATA ============
+    function clearAttendanceWithPIN() {
+        const pin = prompt("Enter Clear PIN to clear attendance data:");
+        if (pin !== CLEAR_PIN) {
+            if (pin !== null) showToast("Invalid PIN.", "error");
+            return;
+        }
+        saveAttendance([]);
+        renderTimeline();
+        showToast("Attendance records cleared.", "info");
+    }
+
+    function clearAllDataWithPIN() {
+        const pin = prompt("Enter Clear PIN to clear ALL data:");
+        if (pin !== CLEAR_PIN) {
+            if (pin !== null) showToast("Invalid PIN.", "error");
+            return;
+        }
+        localStorage.removeItem(STORAGE_KEYS.PLACE);
+        localStorage.removeItem(STORAGE_KEYS.ATTENDANCE);
+        localStorage.removeItem(STORAGE_KEYS.CONFIG);
+        localStorage.removeItem(STORAGE_KEYS.LAST_AUTO_PROMPT);
+        savedPlace = null;
+        config = {
+            radiusMeters: DEFAULT_RADIUS,
+            whatsappNumber: "",
+            userDisplayName: "My Attendance ID"
+        };
+        radiusLabel.textContent = config.radiusMeters + " m";
+        placeCoords.textContent = "Not set (Admin only)";
+        renderTimeline();
+        updateStatusUI();
+        showToast("All data cleared.", "info");
+    }
+
+    // ============ ADMIN PANEL ============
+    function openAdminOverlay() {
+        adminOverlay.style.display = "flex";
+        adminLoginSection.style.display = "block";
+        adminConfigSection.style.display = "none";
+        adminPasswordInput.value = "";
+    }
+
+    function closeAdminOverlay() {
+        adminOverlay.style.display = "none";
+    }
+
+    function showAdminConfig() {
+        adminLoginSection.style.display = "none";
+        adminConfigSection.style.display = "block";
+        adminPlaceLabel.textContent = savedPlace
+            ? formatCoords(savedPlace.lat, savedPlace.lng)
+            : "Not set";
+
+        radiusInput.value = config.radiusMeters;
+        whatsappInput.value = config.whatsappNumber || "";
+        userNameInput.value = config.userDisplayName || "My Attendance ID";
+    }
+
+    // ============ ACTIVATION ============
+    function isActivated() {
+        const info = loadJSON(STORAGE_KEYS.ACTIVATION, null);
+        if (!info || !info.activatedOn || info.code !== ACTIVATION_CODE) return false;
+        const activatedTime = new Date(info.activatedOn).getTime();
+        if (Number.isNaN(activatedTime)) return false;
+        const now = Date.now();
+        const diffDays = (now - activatedTime) / (1000 * 60 * 60 * 24);
+        return diffDays <= ACTIVATION_DAYS;
+    }
+
+    function requireActivation() {
+        if (isActivated()) {
+            activationOverlay.style.display = "none";
+            return;
+        }
+        activationOverlay.style.display = "flex";
+    }
+
+    function handleActivation() {
+        const code = (activationInput.value || "").trim();
+        if (code === ACTIVATION_CODE) {
+            const info = {
+                code: ACTIVATION_CODE,
+                activatedOn: new Date().toISOString()
+            };
+            saveJSON(STORAGE_KEYS.ACTIVATION, info);
+            activationError.style.display = "none";
+            activationOverlay.style.display = "none";
+            showToast("Activation successful. Welcome to TrueBits!", "success");
+        } else {
+            activationError.style.display = "block";
+        }
+    }
+
+    // ============ EVENT HANDLERS ============
+    btnMarkWithSelfie.addEventListener("click", () => {
+        if (!currentPosition) {
+            showToast("GPS not ready yet.", "info");
+            return;
+        }
+        if (!savedPlace) {
+            showToast("Admin must set target location first.", "info");
+            return;
+        }
+        pendingAttendanceOptions = { auto: false };
+        openSelfieOverlay();
+    });
+
+    btnQuickMark.addEventListener("click", () => {
+        markAttendance({ withSelfie: false, auto: false });
+    });
+
+    btnClear.addEventListener("click", clearAttendanceWithPIN);
+
+    adminPanelBtn.addEventListener("click", openAdminOverlay);
+
+    adminCloseBtn.addEventListener("click", closeAdminOverlay);
+    adminDoneBtn.addEventListener("click", closeAdminOverlay);
+
+    adminLoginBtn.addEventListener("click", () => {
+        const pwd = adminPasswordInput.value;
+        if (pwd === ADMIN_PASSWORD) {
+            showAdminConfig();
+        } else {
+            showToast("Invalid admin password.", "error");
+        }
+    });
+
+    adminUseCurrentBtn.addEventListener("click", () => {
+        if (!currentPosition) {
+            showToast("GPS not ready.", "info");
+            return;
+        }
+        savedPlace = {
+            lat: currentPosition.lat,
+            lng: currentPosition.lng
+        };
+        savePlace(savedPlace);
+        adminPlaceLabel.textContent = formatCoords(savedPlace.lat, savedPlace.lng);
+        updateStatusUI();
+        showToast("Official location updated.", "success");
+    });
+
+    adminSaveConfigBtn.addEventListener("click", () => {
+        let r = parseInt(radiusInput.value || DEFAULT_RADIUS, 10);
+        if (Number.isNaN(r)) r = DEFAULT_RADIUS;
+        if (r < RADIUS_MIN) r = RADIUS_MIN;
+        if (r > RADIUS_MAX) r = RADIUS_MAX;
+        config.radiusMeters = r;
+        config.whatsappNumber = (whatsappInput.value || "").trim();
+        config.userDisplayName = (userNameInput.value || "My Attendance ID").trim() || "My Attendance ID";
+        saveConfig();
+        radiusLabel.textContent = config.radiusMeters + " m";
+        updateStatusUI();
+        showToast("Settings saved.", "success");
+    });
+
+    adminExportCSVBtn.addEventListener("click", exportCSV);
+
+    adminClearAllBtn.addEventListener("click", clearAllDataWithPIN);
+
+    activationSubmit.addEventListener("click", handleActivation);
+    activationInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") handleActivation();
+    });
+
+    selfieCaptureBtn.addEventListener("click", captureSelfieAndMark);
+    selfieCancelBtn.addEventListener("click", () => {
+        closeSelfieOverlay();
+    });
+
+    // ============ INIT ============
+    (function init() {
+        requireActivation();
+
+        config = loadConfig();
+        radiusLabel.textContent = config.radiusMeters + " m";
+        savedPlace = loadPlace();
+        if (savedPlace) {
+            placeCoords.textContent = formatCoords(savedPlace.lat, savedPlace.lng);
+        } else {
+            placeCoords.textContent = "Not set (Admin only)";
+        }
+
+        renderTimeline();
+        startTracking();
+    })();
+</script>
+</body>
+</html>
